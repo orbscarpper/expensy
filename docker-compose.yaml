@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  frontend:
+    container_name: node-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"  # Host:Container
+    volumes:
+      - ./frontend:/frontend
+      - /frontend/node_modules
+    environment:
+      NODE_ENV: development
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  backend:
+    container_name: node-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:3000"  # Backend container also exposes 3000, map it to 5000 externally
+    volumes:
+      - ./backend:/backend
+      - /backend/node_modules
+    environment:
+      NODE_ENV: development
+    restart: unless-stopped

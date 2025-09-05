@@ -1,0 +1,1 @@
+# To deploy all Kubernetes resources, navigate to the eks folder using cd eks. Then run kubectl apply -f . to apply all manifest files in that directory to your EKS cluster. This command creates or updates resources like Deployments, Services, and ConfigMaps defined in the YAML files.

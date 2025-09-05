@@ -1,0 +1,26 @@
+name: Deploy to EKS Cluster
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    - name: Update Kube Config
+      run: |
+        # Use eksctl to write the kubeconfig
+        eksctl utils write-kubeconfig --cluster expency-app-cluster --region ap-northeast-2
+    - name: Change Directory
+      run: |
+        # change to EKS directory
+        cd EKS
+    - name: Apply Kubernetes Manifests
+      run: |
+        # Apply the Kubernetes manifests
+        kubectl apply -f .
+
+    - name: Verify Kubernetes Deployments
+      run: |
+        # Verify that the pods have been deployed successfully
+        kubectl get pods

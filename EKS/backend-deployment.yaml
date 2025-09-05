@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend-container
+        image: polled/backend:latest
+        ports:
+          - containerPort: 8706
+        env:
+          - name: REDIS_HOST
+            value: "redis-service"
+          - name: DATABASE_URI
+            value: "mongodb://mongodb-service:27017/mydatabase"

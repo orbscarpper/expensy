@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend-container
+        image: polled/frontend:latest
+        ports:
+          - containerPort: 3000
+        env:
+          - name: REDIS_HOST
+            value: "redis-service"
+          - name: NEXT_PUBLIC_API_URL
+            value: http://a601755515a0440289c89ecc8f1581e7-1205960326.ap-northeast-2.elb.amazonaws.com
+
+  # docker buildx build --platform linux/amd64,linux/arm64 -t polled/frontend .
+  # use this code since my macbookM1 pro

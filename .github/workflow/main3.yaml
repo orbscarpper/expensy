@@ -1,0 +1,41 @@
+name: Deploy to EKS Cluster
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    - name: add helm repository
+      run: |
+        # Use eksctl to write the kubeconfig
+        helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+        helm repo update
+    - name: create namespace
+      run: |
+        # create namespace
+        kubectl create namespace monitoring
+    - name: install prometheus stack
+      run: |
+        # install prometheus stack
+        helm install prometheus \
+        prometheus-community/kube-prometheus-stack \
+        --namespace monitoring
+
+    - name: port forward to prometheus
+      run: |
+        # port forwarding to prometheus
+        kubectl port-forward svc/prometheus-kube-prometheus-prometheus 9090 -n monitoring
+
+    - name: port forward to Grafana
+      run: |
+        # port forwarding to prometheus
+        kubectl port-forward svc/prometheus-grafana 4000:80 -n monitoring
+
+    - name: get Grafana passwords
+      run: |
+        # get grafana passwords
+        kubectl get secret --namespace monitoring prometheus-grafana -o jsonpath="{.data.admin-password}" | base64 --decode
+
+    

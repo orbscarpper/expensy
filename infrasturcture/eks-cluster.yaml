@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'EKS Cluster Setup using CloudFormation'
+
+Resources:
+  EKSCluster:
+    Type: AWS::EKS::Cluster
+    Properties:
+      Name: MyEKSCluster
+      RoleArn: arn:aws:iam::YOUR_ACCOUNT_ID:role/eksClusterRole
+      ResourcesVpcConfig:
+        SubnetIds:
+          - subnet-xxxxxxxx
+          - subnet-yyyyyyyy
+        SecurityGroupIds:
+          - sg-xxxxxxxx
+        EndpointPublicAccess: true
+        EndpointPrivateAccess: false
+
+  NodeGroup:
+    Type: AWS::EKS::Nodegroup
+    Properties:
+      ClusterName: !Ref EKSCluster
+      NodeRole: arn:aws:iam::YOUR_ACCOUNT_ID:role/eksNodeRole
+      Subnets:
+        - subnet-xxxxxxxx
+        - subnet-yyyyyyyy
+      ScalingConfig:
+        MinSize: 1
+        MaxSize: 3
+        DesiredSize: 2
+      InstanceTypes:
+        - t3.medium

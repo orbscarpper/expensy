@@ -1,0 +1,17 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+ 
+metadata:
+  name: leo-expensy
+  region: ap-northeast-2
+ 
+nodeGroups:
+  - name: ng-lab
+    instanceType: t3.large
+    desiredCapacity: 2
+    privateNetworking: true
+    volumeSize: 20
+    labels:
+      role: worker
+    tags:
+      nodegroup: lab
